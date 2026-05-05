@@ -331,6 +331,57 @@ tbody td { padding: 11px 8px 11px 0; font-size: 12px; vertical-align: middle; }
 /* Realtime indicator */
 .realtime-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--moss); display: inline-block; margin-left: 6px; animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:.3; } }
+
+/* ============ DELETE GHOST BTN (dashboard table) ============ */
+.del-btn-ghost { background:none; border:none; cursor:pointer; opacity:0; transition:opacity .15s; font-size:13px; padding:4px 6px; border-radius:var(--r-sm); line-height:1; }
+tbody tr:hover .del-btn-ghost { opacity:1; }
+.del-btn-ghost:hover { background:var(--rust-50); }
+
+/* ============ RIWAYAT PAGE ============ */
+.riwayat-filters { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.rw-filter { padding:8px 12px; border:1.5px solid var(--border); border-radius:var(--r-sm); background:var(--surface); color:var(--text); font-family:var(--font); font-size:12px; cursor:pointer; outline:none; transition:border-color .15s; appearance:none; }
+.rw-filter:focus { border-color:var(--terracotta); box-shadow:0 0 0 3px var(--terracotta-50); }
+.rw-filter.rw-search { flex:1; min-width:160px; }
+.rw-reset { padding:8px 14px; border-radius:var(--r-sm); border:1px solid var(--border-strong); background:transparent; color:var(--muted-2); font-size:12px; font-weight:600; cursor:pointer; font-family:var(--font); transition:all .15s; white-space:nowrap; }
+.rw-reset:hover { background:var(--clay-100); }
+.del-btn { padding:5px 10px; border-radius:var(--r-sm); border:1px solid var(--rust-50); background:var(--rust-50); color:var(--rust); font-size:11px; font-weight:600; cursor:pointer; font-family:var(--font); transition:all .15s; }
+.del-btn:hover { background:var(--rust); color:#FFFBF4; border-color:var(--rust); }
+.pagination { display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid var(--border); margin-top:8px; flex-wrap:wrap; gap:8px; }
+.pag-info { font-size:12px; color:var(--muted); }
+.pag-btns { display:flex; gap:6px; }
+.pag-btn { padding:6px 14px; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--surface); color:var(--muted-2); font-size:12px; font-weight:500; cursor:pointer; font-family:var(--font); transition:all .15s; }
+.pag-btn:hover:not(:disabled) { border-color:var(--border-strong); color:var(--clay-800); }
+.pag-btn:disabled { opacity:.4; cursor:not-allowed; }
+
+/* ============ LAPORAN PAGE ============ */
+.laporan-table { width:100%; border-collapse:collapse; }
+.laporan-table th { font-size:10px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; padding:0 12px 10px 0; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+.laporan-table th.num { text-align:right; padding-right:0; }
+.laporan-table td { padding:11px 12px 11px 0; font-size:12px; vertical-align:middle; border-bottom:1px solid var(--border); }
+.laporan-table tbody tr:hover { background:var(--clay-100); }
+.laporan-table tr.total-row td { font-weight:700; border-top:2px solid var(--border-strong); border-bottom:none; }
+.laporan-table td.num { text-align:right; font-family:var(--mono); font-size:12px; padding-right:0; }
+.laporan-table .month-cell { font-weight:600; color:var(--clay-800); font-size:13px; white-space:nowrap; }
+.lap-out-btn { padding:7px 14px; border-radius:var(--r-pill); font-size:12px; font-weight:500; border:1.5px solid var(--border); background:var(--surface); color:var(--muted-2); cursor:pointer; font-family:var(--font); transition:all .15s; }
+.lap-out-btn:hover { border-color:var(--border-strong); }
+.lap-out-btn.active { background:var(--clay-800); color:var(--surface); border-color:var(--clay-800); }
+
+/* ============ DELETE MODAL ============ */
+.modal-overlay { position:fixed; inset:0; background:rgba(30,25,15,.5); z-index:2000; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .2s; }
+.modal-overlay.show { opacity:1; pointer-events:auto; }
+.modal { background:var(--surface); border-radius:var(--r-lg); padding:28px; max-width:400px; width:calc(100% - 40px); box-shadow:0 20px 60px rgba(0,0,0,.2); transform:scale(.95) translateY(10px); transition:transform .2s; }
+.modal-overlay.show .modal { transform:scale(1) translateY(0); }
+.modal-icon { font-size:32px; margin-bottom:10px; }
+.modal-title { font-size:17px; font-weight:700; color:var(--clay-800); margin-bottom:8px; }
+.modal-body-text { font-size:13px; color:var(--muted-2); line-height:1.6; }
+.modal-detail { font-size:12px; font-family:var(--mono); background:var(--clay-100); border-radius:var(--r-sm); padding:10px 14px; margin-top:10px; color:var(--clay-700); line-height:1.9; }
+.modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:22px; }
+.modal-btn { padding:10px 22px; border-radius:var(--r-md); font-size:13px; font-weight:600; cursor:pointer; font-family:var(--font); transition:all .15s; }
+.modal-btn.cancel { background:transparent; color:var(--muted-2); border:1px solid var(--border-strong); }
+.modal-btn.cancel:hover { background:var(--clay-100); }
+.modal-btn.confirm { background:var(--rust); color:#FFFBF4; border:none; }
+.modal-btn.confirm:hover { background:#9a3a24; }
+.modal-btn.confirm:disabled { opacity:.6; cursor:not-allowed; }
 </style>
 </head>
 <body>
@@ -349,8 +400,8 @@ tbody td { padding: 11px 8px 11px 0; font-size: 12px; vertical-align: middle; }
     <div class="nav-label">Menu</div>
     <div class="nav-item active" id="nav-dashboard" onclick="showPage('dashboard')"><span class="nav-icon">▦</span> Dashboard</div>
     <div class="nav-item form-nav" id="nav-form" onclick="showPage('form')"><span class="nav-icon">＋</span> Input Transaksi</div>
-    <div class="nav-item" onclick=""><span class="nav-icon">↕</span> Riwayat</div>
-    <div class="nav-item" onclick=""><span class="nav-icon">◎</span> Laporan L/R</div>
+    <div class="nav-item" id="nav-riwayat" onclick="showPage('riwayat')"><span class="nav-icon">↕</span> Riwayat</div>
+    <div class="nav-item" id="nav-laporan" onclick="showPage('laporan')"><span class="nav-icon">◎</span> Laporan L/R</div>
 
     <div class="outlet-filter">
       <div class="filter-label">Filter Outlet</div>
@@ -450,9 +501,10 @@ tbody td { padding: 11px 8px 11px 0; font-size: 12px; vertical-align: middle; }
                 <th>Channel / Kat.</th>
                 <th>Deskripsi</th>
                 <th style="text-align:right">Jumlah</th>
+                <th style="width:36px"></th>
               </tr>
             </thead>
-            <tbody id="tx-tbody"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Memuat data...</td></tr></tbody>
+            <tbody id="tx-tbody"><tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Memuat data...</td></tr></tbody>
           </table>
         </div>
       </div>
@@ -561,6 +613,151 @@ tbody td { padding: 11px 8px 11px 0; font-size: 12px; vertical-align: middle; }
       </div>
     </div>
 
+    <!-- ========== RIWAYAT PAGE ========== -->
+    <div class="page" id="page-riwayat">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Riwayat Transaksi</div>
+          <div class="page-sub" id="riwayat-sublabel">Semua transaksi tercatat</div>
+        </div>
+      </div>
+
+      <!-- Filter bar -->
+      <div class="card" style="margin-bottom:14px;padding:16px 20px">
+        <div class="riwayat-filters">
+          <select class="rw-filter" id="rw-outlet" onchange="riwayatFilter()">
+            <option value="semua">Semua Outlet</option>
+            <option value="Semeru">Semeru</option>
+            <option value="Bung Tomo">Bung Tomo</option>
+            <option value="Raung">Raung</option>
+          </select>
+          <select class="rw-filter" id="rw-jenis" onchange="riwayatFilter()">
+            <option value="semua">Semua Jenis</option>
+            <option value="Pemasukan">Pemasukan</option>
+            <option value="Pengeluaran">Pengeluaran</option>
+          </select>
+          <input type="date" class="rw-filter" id="rw-from" onchange="riwayatFilter()" title="Dari tanggal">
+          <input type="date" class="rw-filter" id="rw-to" onchange="riwayatFilter()" title="Sampai tanggal">
+          <input type="text" class="rw-filter rw-search" id="rw-search" oninput="riwayatFilter()" placeholder="🔍  Cari deskripsi...">
+          <button class="rw-reset" onclick="riwayatReset()">↺ Reset</button>
+        </div>
+      </div>
+
+      <!-- Transaction table -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:10px">
+          <div>
+            <div class="card-title">Daftar Transaksi</div>
+            <div class="card-sub" id="riwayat-count" style="margin-bottom:0">Memuat...</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Outlet</th>
+                <th>Jenis</th>
+                <th>Channel / Kategori</th>
+                <th>Deskripsi</th>
+                <th>Metode</th>
+                <th style="text-align:right">Jumlah</th>
+                <th style="text-align:center;width:60px">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="riwayat-tbody">
+              <tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pagination" id="riwayat-pagination" style="display:none">
+          <div class="pag-info" id="pag-info">—</div>
+          <div class="pag-btns">
+            <button class="pag-btn" id="pag-prev" onclick="riwayatPage(-1)">← Sebelumnya</button>
+            <button class="pag-btn" id="pag-next" onclick="riwayatPage(1)">Berikutnya →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== LAPORAN PAGE ========== -->
+    <div class="page" id="page-laporan">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Laporan Laba / Rugi</div>
+          <div class="page-sub">Rekap keuangan bulanan per outlet</div>
+        </div>
+        <div class="header-actions" id="laporan-outlet-filter" style="display:flex;gap:6px;flex-wrap:wrap">
+          <button class="lap-out-btn active" onclick="setLaporanOutlet('semua',this)">Semua</button>
+          <button class="lap-out-btn" onclick="setLaporanOutlet('Semeru',this)">Semeru</button>
+          <button class="lap-out-btn" onclick="setLaporanOutlet('Bung Tomo',this)">Bung Tomo</button>
+          <button class="lap-out-btn" onclick="setLaporanOutlet('Raung',this)">Raung</button>
+        </div>
+      </div>
+
+      <!-- KPI ringkasan -->
+      <div class="kpi-grid" style="margin-bottom:18px">
+        <div class="kpi-card k1">
+          <div class="kpi-label">Total Pemasukan</div>
+          <div class="kpi-val pos" id="lap-kpi-in">—</div>
+          <div class="kpi-delta">akumulatif seluruh periode</div>
+        </div>
+        <div class="kpi-card k2">
+          <div class="kpi-label">Total Pengeluaran</div>
+          <div class="kpi-val neg" id="lap-kpi-out">—</div>
+          <div class="kpi-delta">akumulatif seluruh periode</div>
+        </div>
+        <div class="kpi-card k3">
+          <div class="kpi-label">Net Laba / Rugi</div>
+          <div class="kpi-val neu" id="lap-kpi-laba">—</div>
+          <div class="kpi-delta" id="lap-kpi-margin">Margin bersih —</div>
+        </div>
+        <div class="kpi-card k4">
+          <div class="kpi-label">Periode Tercatat</div>
+          <div class="kpi-val" style="color:var(--gold)" id="lap-kpi-months">—</div>
+          <div class="kpi-delta">jumlah bulan aktif</div>
+        </div>
+      </div>
+
+      <!-- Monthly table -->
+      <div class="card">
+        <div class="card-title">Rekap Bulanan</div>
+        <div class="card-sub">Pemasukan, pengeluaran, dan laba bersih tiap bulan</div>
+        <div class="table-wrap">
+          <table class="laporan-table">
+            <thead>
+              <tr>
+                <th>Bulan</th>
+                <th class="num">Pemasukan</th>
+                <th class="num">Pengeluaran</th>
+                <th class="num">Laba / Rugi</th>
+                <th class="num">Margin</th>
+              </tr>
+            </thead>
+            <tbody id="laporan-tbody">
+              <tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========== DELETE CONFIRMATION MODAL ========== -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeDeleteModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-icon">🗑️</div>
+    <div class="modal-title">Hapus Transaksi?</div>
+    <div class="modal-body-text">
+      Tindakan ini tidak dapat dibatalkan. Data transaksi akan dihapus secara permanen.
+      <div class="modal-detail" id="modal-detail">—</div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closeDeleteModal()">Batal</button>
+      <button class="modal-btn confirm" id="modal-confirm-btn" onclick="confirmDelete()">Hapus</button>
+    </div>
   </div>
 </div>
 
@@ -573,10 +770,10 @@ tbody td { padding: 11px 8px 11px 0; font-size: 12px; vertical-align: middle; }
     <button class="mob-nav-item form-tab" id="mob-form" onclick="showPage('form')">
       <span class="mob-icon">＋</span>Input
     </button>
-    <button class="mob-nav-item" onclick="">
+    <button class="mob-nav-item" id="mob-riwayat" onclick="showPage('riwayat')">
       <span class="mob-icon">↕</span>Riwayat
     </button>
-    <button class="mob-nav-item" onclick="">
+    <button class="mob-nav-item" id="mob-laporan" onclick="showPage('laporan')">
       <span class="mob-icon">◎</span>Laporan
     </button>
   </div>
@@ -709,6 +906,13 @@ function showPage(p) {
     renderDashboard();
     loadTransactions();
     loadTodayCount();
+  }
+  if (p === 'riwayat') {
+    riwayat.page = 0;
+    loadRiwayat();
+  }
+  if (p === 'laporan') {
+    renderLaporan();
   }
 }
 
@@ -970,11 +1174,12 @@ function renderTransactions(txs) {
   document.getElementById('tx-count').textContent = `Menampilkan ${txs.length} transaksi terbaru`;
 
   if (txs.length === 0) {
-    el.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Tidak ada transaksi</td></tr>';
+    el.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Tidak ada transaksi</td></tr>';
     return;
   }
 
   txs.forEach((t, idx) => {
+    txDeleteCache[t.id] = t;
     const key = outletKeys[t.outlet] || 'semeru';
     const tr  = document.createElement('tr');
     if (idx === 0) tr.className = 'new-row';
@@ -988,6 +1193,7 @@ function renderTransactions(txs) {
       <td style="color:var(--muted-2);font-size:11px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${chOrKat}</td>
       <td style="color:var(--muted-2);font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.deskripsi || '—'}</td>
       <td class="td-amt ${amount>=0?'pos':'neg'}">${amount>=0?'+':''}${fmtRp(amount)}</td>
+      <td style="text-align:center"><button class="del-btn-ghost" title="Hapus transaksi" onclick="showDeleteModal('${t.id}')">🗑</button></td>
     `;
     el.appendChild(tr);
   });
@@ -996,13 +1202,21 @@ function renderTransactions(txs) {
 // ===================== REALTIME =====================
 function setupRealtime() {
   db.channel('transaksi-live')
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'transaksi' }, async () => {
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'transaksi' }, async () => {
       await loadCache();
       renderPeriodButtons();
-      renderDashboard();
-      await loadTransactions();
-      await loadTodayCount();
-      showToast('Transaksi baru masuk ✓');
+      if (document.getElementById('page-dashboard').classList.contains('active')) {
+        renderDashboard();
+        await loadTransactions();
+        await loadTodayCount();
+      }
+      if (document.getElementById('page-riwayat').classList.contains('active')) {
+        loadRiwayat();
+      }
+      if (document.getElementById('page-laporan').classList.contains('active')) {
+        renderLaporan();
+      }
+      showToast('Data diperbarui ✓');
     })
     .subscribe();
 }
@@ -1200,6 +1414,259 @@ function showToast(msg, isError) {
   t.className = 'toast' + (isError ? ' error' : '');
   t.classList.add('show');
   setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ===================== RIWAYAT STATE =====================
+let riwayat = { page:0, pageSize:20, total:0, outlet:'semua', jenis:'semua', search:'', dateFrom:'', dateTo:'' };
+
+// ===================== LAPORAN STATE =====================
+let laporanOutlet = 'semua';
+
+// ===================== DELETE STATE =====================
+let deleteTargetId = null;
+let txDeleteCache = {};
+
+// ===================== RIWAYAT =====================
+function riwayatFilter() {
+  riwayat.page     = 0;
+  riwayat.outlet   = document.getElementById('rw-outlet').value;
+  riwayat.jenis    = document.getElementById('rw-jenis').value;
+  riwayat.search   = document.getElementById('rw-search').value.trim();
+  riwayat.dateFrom = document.getElementById('rw-from').value;
+  riwayat.dateTo   = document.getElementById('rw-to').value;
+  loadRiwayat();
+}
+
+function riwayatReset() {
+  riwayat = { page:0, pageSize:20, total:0, outlet:'semua', jenis:'semua', search:'', dateFrom:'', dateTo:'' };
+  document.getElementById('rw-outlet').value = 'semua';
+  document.getElementById('rw-jenis').value  = 'semua';
+  document.getElementById('rw-search').value = '';
+  document.getElementById('rw-from').value   = '';
+  document.getElementById('rw-to').value     = '';
+  loadRiwayat();
+}
+
+function riwayatPage(dir) {
+  riwayat.page += dir;
+  loadRiwayat();
+}
+
+async function loadRiwayat() {
+  const tbody = document.getElementById('riwayat-tbody');
+  tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Memuat...</td></tr>';
+
+  let q = db.from('transaksi')
+    .select('*', { count: 'exact' })
+    .order('tanggal', { ascending: false })
+    .order('created_at', { ascending: false });
+
+  if (riwayat.outlet !== 'semua') q = q.eq('outlet', riwayat.outlet);
+  if (riwayat.jenis  !== 'semua') q = q.eq('jenis',  riwayat.jenis);
+  if (riwayat.search)             q = q.ilike('deskripsi', '%' + riwayat.search + '%');
+  if (riwayat.dateFrom)           q = q.gte('tanggal', riwayat.dateFrom);
+  if (riwayat.dateTo)             q = q.lte('tanggal', riwayat.dateTo);
+
+  const from = riwayat.page * riwayat.pageSize;
+  const to   = from + riwayat.pageSize - 1;
+  q = q.range(from, to);
+
+  const { data, error, count } = await q;
+  if (error) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--rust);padding:24px;font-size:12px">Gagal memuat: ${error.message}</td></tr>`;
+    return;
+  }
+
+  riwayat.total = count || 0;
+  renderRiwayatTable(data || []);
+  renderRiwayatPagination();
+}
+
+function renderRiwayatTable(txs) {
+  const tbody = document.getElementById('riwayat-tbody');
+  const total = riwayat.total;
+  const from  = riwayat.page * riwayat.pageSize + 1;
+  const to    = Math.min(from + txs.length - 1, total);
+
+  document.getElementById('riwayat-count').textContent =
+    total > 0 ? `Menampilkan ${from}–${to} dari ${total} transaksi` : 'Tidak ada transaksi ditemukan';
+  document.getElementById('riwayat-sublabel').textContent =
+    total > 0 ? `${total} transaksi tercatat` : 'Tidak ada data';
+
+  tbody.innerHTML = '';
+  if (txs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Tidak ada transaksi</td></tr>';
+    return;
+  }
+
+  txs.forEach(t => {
+    txDeleteCache[t.id] = t;
+    const key     = outletKeys[t.outlet] || 'semeru';
+    const chOrKat = t.jenis === 'Pemasukan' ? (t.channel || '-') : (t.kategori || '-');
+    const amount  = t.jenis === 'Pemasukan' ? t.jumlah : -t.jumlah;
+    const dateStr = new Date(t.tanggal + 'T12:00:00').toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'2-digit' });
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="td-date">${dateStr}</td>
+      <td><span class="badge b-${key}">${t.outlet}</span></td>
+      <td><span class="badge ${t.jenis==='Pemasukan'?'b-in':'b-out'}">${t.jenis}</span></td>
+      <td style="color:var(--muted-2);font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${chOrKat}</td>
+      <td style="color:var(--muted-2);font-size:11px;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.deskripsi || '—'}</td>
+      <td style="font-size:11px;color:var(--muted)">${t.metode_bayar || '—'}</td>
+      <td class="td-amt ${amount>=0?'pos':'neg'}">${amount>=0?'+':''}${fmtRp(amount)}</td>
+      <td style="text-align:center"><button class="del-btn" title="Hapus transaksi" onclick="showDeleteModal('${t.id}')">🗑 Hapus</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderRiwayatPagination() {
+  const pag   = document.getElementById('riwayat-pagination');
+  const total = riwayat.total;
+  if (total <= riwayat.pageSize) { pag.style.display = 'none'; return; }
+  pag.style.display = 'flex';
+  const from = riwayat.page * riwayat.pageSize + 1;
+  const to   = Math.min((riwayat.page + 1) * riwayat.pageSize, total);
+  document.getElementById('pag-info').textContent = `Halaman ${riwayat.page + 1} · ${from}–${to} dari ${total}`;
+  document.getElementById('pag-prev').disabled = riwayat.page === 0;
+  document.getElementById('pag-next').disabled = to >= total;
+}
+
+// ===================== DELETE =====================
+function showDeleteModal(id) {
+  const t = txDeleteCache[id];
+  if (!t) return;
+  deleteTargetId = id;
+  const chOrKat = t.jenis === 'Pemasukan' ? (t.channel || '-') : (t.kategori || '-');
+  const dateStr = new Date(t.tanggal + 'T12:00:00').toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' });
+  document.getElementById('modal-detail').innerHTML =
+    `<div>${t.outlet} · <strong>${t.jenis}</strong> · ${dateStr}</div>` +
+    `<div>${chOrKat}${t.deskripsi ? ' — ' + t.deskripsi : ''}</div>` +
+    `<div style="color:var(--rust);font-weight:700;margin-top:4px">Rp ${Number(t.jumlah).toLocaleString('id-ID')}</div>`;
+  const btn = document.getElementById('modal-confirm-btn');
+  btn.disabled = false;
+  btn.textContent = 'Hapus';
+  document.getElementById('modal-overlay').classList.add('show');
+}
+
+function closeDeleteModal() {
+  document.getElementById('modal-overlay').classList.remove('show');
+  deleteTargetId = null;
+}
+
+async function confirmDelete() {
+  if (!deleteTargetId) return;
+  const btn = document.getElementById('modal-confirm-btn');
+  btn.disabled    = true;
+  btn.textContent = 'Menghapus...';
+
+  const { error } = await db.from('transaksi').delete().eq('id', deleteTargetId);
+
+  closeDeleteModal();
+
+  if (error) {
+    showToast('Gagal menghapus: ' + (error.message || 'coba lagi'), true);
+    return;
+  }
+
+  showToast('Transaksi berhasil dihapus ✓');
+  await loadCache();
+  renderPeriodButtons();
+
+  if (document.getElementById('page-dashboard').classList.contains('active')) {
+    renderDashboard(); loadTransactions(); loadTodayCount();
+  }
+  if (document.getElementById('page-riwayat').classList.contains('active')) {
+    loadRiwayat();
+  }
+  if (document.getElementById('page-laporan').classList.contains('active')) {
+    renderLaporan();
+  }
+}
+
+// ===================== LAPORAN =====================
+function setLaporanOutlet(outlet, btn) {
+  laporanOutlet = outlet;
+  document.querySelectorAll('.lap-out-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderLaporan();
+}
+
+function renderLaporan() {
+  renderLaporanKPI();
+  renderLaporanTable();
+}
+
+function renderLaporanKPI() {
+  const rows    = laporanOutlet === 'semua' ? cache.ringkasan : cache.ringkasan.filter(r => r.outlet === laporanOutlet);
+  const totalIn  = rows.reduce((s, r) => s + Number(r.total_pemasukan), 0) / 1e6;
+  const totalOut = rows.reduce((s, r) => s + Number(r.total_pengeluaran), 0) / 1e6;
+  const laba     = rows.reduce((s, r) => s + Number(r.laba_rugi), 0) / 1e6;
+  const margin   = totalIn > 0 ? ((laba / totalIn) * 100).toFixed(1) : '0.0';
+  const months   = new Set(rows.map(r => r.bulan.substring(0, 7))).size;
+
+  document.getElementById('lap-kpi-in').textContent     = fmtJt(totalIn);
+  document.getElementById('lap-kpi-out').textContent    = fmtJt(totalOut);
+  document.getElementById('lap-kpi-laba').textContent   = (laba >= 0 ? '+' : '') + fmtJt(laba);
+  document.getElementById('lap-kpi-margin').innerHTML   = 'Margin bersih <span class="' + (laba >= 0 ? 'up' : 'dn') + '">' + margin + '%</span>';
+  document.getElementById('lap-kpi-months').textContent = months + ' bulan';
+}
+
+function renderLaporanTable() {
+  const tbody = document.getElementById('laporan-tbody');
+  tbody.innerHTML = '';
+
+  const rows = laporanOutlet === 'semua' ? cache.ringkasan : cache.ringkasan.filter(r => r.outlet === laporanOutlet);
+
+  const byMonth = {};
+  rows.forEach(r => {
+    const m = r.bulan.substring(0, 7);
+    if (!byMonth[m]) byMonth[m] = { in: 0, out: 0 };
+    byMonth[m].in  += Number(r.total_pemasukan);
+    byMonth[m].out += Number(r.total_pengeluaran);
+  });
+
+  const months = Object.keys(byMonth).sort();
+  if (months.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px;font-size:12px">Tidak ada data</td></tr>';
+    return;
+  }
+
+  let sumIn = 0, sumOut = 0;
+  months.forEach(m => {
+    const d      = byMonth[m];
+    const laba   = d.in - d.out;
+    const margin = d.in > 0 ? ((laba / d.in) * 100).toFixed(1) : '0.0';
+    sumIn  += d.in;
+    sumOut += d.out;
+    const [y, mo] = m.split('-');
+    const label  = MONTH_NAMES[parseInt(mo) - 1] + ' ' + y;
+    const lc     = laba >= 0 ? 'var(--moss)' : 'var(--rust)';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="month-cell">${label}</td>
+      <td class="num" style="color:var(--moss)">+${fmtRp(d.in)}</td>
+      <td class="num" style="color:var(--rust)">-${fmtRp(d.out)}</td>
+      <td class="num" style="color:${lc};font-weight:700">${laba >= 0 ? '+' : ''}${fmtRp(laba)}</td>
+      <td class="num" style="color:${lc}">${margin}%</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  const sumLaba   = sumIn - sumOut;
+  const sumMargin = sumIn > 0 ? ((sumLaba / sumIn) * 100).toFixed(1) : '0.0';
+  const lc        = sumLaba >= 0 ? 'var(--moss)' : 'var(--rust)';
+  const trTotal   = document.createElement('tr');
+  trTotal.className = 'total-row';
+  trTotal.innerHTML = `
+    <td class="month-cell">TOTAL</td>
+    <td class="num" style="color:var(--moss)">+${fmtRp(sumIn)}</td>
+    <td class="num" style="color:var(--rust)">-${fmtRp(sumOut)}</td>
+    <td class="num" style="color:${lc}">${sumLaba >= 0 ? '+' : ''}${fmtRp(sumLaba)}</td>
+    <td class="num" style="color:${lc}">${sumMargin}%</td>
+  `;
+  tbody.appendChild(trTotal);
 }
 
 // ===================== BOOT =====================
