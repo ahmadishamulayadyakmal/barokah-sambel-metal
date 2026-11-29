@@ -8,10 +8,10 @@
 Nama bisnis  : Restoran Barokah
 Jenis        : Aplikasi pencatatan keuangan multi-outlet
 Outlet       : Semeru, Bung Tomo, Raung
-Data awal    : private transaksi (private date range) dari Excel
+Data         : private business records; do not store ledger exports in this repository
 
 ## ════════════════════════════════════════════════
-## KREDENSIAL SUPABASE (JANGAN DISEBARKAN)
+## SUPABASE PROJECT CONFIGURATION
 ## ════════════════════════════════════════════════
 
 Project ID   : uxbmqmrqxuloquzpbvfn
@@ -19,17 +19,19 @@ Project URL  : https://uxbmqmrqxuloquzpbvfn.supabase.co
 Publishable  : sb_publishable_MKJ5c-9OWpwhXyYrbWh0Cg_qtggQzBN
 API REST URL : https://uxbmqmrqxuloquzpbvfn.supabase.co/rest/v1/
 
-CATATAN: Publishable key = pengganti "anon key" di Supabase versi baru.
-Aman dipakai di frontend/browser. JANGAN gunakan secret key di frontend.
+CATATAN: Publishable keys are intended for browser use, but only when Row Level
+Security (RLS) policies protect every exposed table and view. Never publish a
+secret/service-role key. Transaction access is denied until authenticated,
+outlet-scoped policies are configured.
 
 ## ════════════════════════════════════════════════
 ## FILE YANG SUDAH DISIAPKAN
 ## ════════════════════════════════════════════════
 
-01_setup_database.sql  → Buat semua tabel, index, RLS policy, views
-02_import_data.sql     → Import private transaksi dari Excel
+01_setup_database.sql           → Create tables, indexes, RLS, and views
+02_import_data.sql               → Empty placeholder; no real records are stored here
+03_lock_down_public_access.sql   → Lock down an existing database immediately
 barokah_app.html       → Prototype UI lengkap (dashboard + form kasir)
-transaksi_seed.json    → Data transaksi dalam format JSON (backup)
 
 ## ════════════════════════════════════════════════
 ## STRUKTUR DATABASE (sudah ada di 01_setup_database.sql)
@@ -101,10 +103,12 @@ supaya data transaksi tersimpan permanen dan dashboard update realtime.
 LANGKAH YANG DIMINTA:
 
 1. SETUP DATABASE SUPABASE
+   - If the Supabase project already exists, run
+     03_lock_down_public_access.sql first to remove anonymous transaction access.
    - Buka file 01_setup_database.sql dan jelaskan isinya ke saya
    - Minta saya paste ke Supabase SQL Editor dan konfirmasi setelah selesai
-   - Setelah tabel dibuat, minta saya jalankan 02_import_data.sql untuk
-     import private transaksi historis
+   - Do not import real business records from files in this public repository.
+   - Use a private, access-controlled import source for any real data.
 
 2. KONEKSIKAN FRONTEND KE SUPABASE
    - Ambil file barokah_app.html sebagai base
@@ -112,11 +116,9 @@ LANGKAH YANG DIMINTA:
    - Credentials:
      URL: https://uxbmqmrqxuloquzpbvfn.supabase.co
      Key: sb_publishable_MKJ5c-9OWpwhXyYrbWh0Cg_qtggQzBN
-   - Form input → INSERT ke tabel transaksi di Supabase
-   - Dashboard KPI → SELECT dari v_ringkasan_bulanan
-   - Tabel transaksi → realtime subscription (Supabase Realtime)
-   - Chart channel → SELECT dari v_pemasukan_channel
-   - Chart kategori → SELECT dari v_pengeluaran_kategori
+   - Do not enable transaction reads or writes until authentication and
+     outlet-scoped RLS policies are designed and configured.
+   - Keep transaction dashboards unavailable to anonymous users.
 
 3. FITUR FILTER
    - Filter bulan: dropdown bulan yang ada di database

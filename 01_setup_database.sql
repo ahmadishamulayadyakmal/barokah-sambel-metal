@@ -81,24 +81,27 @@ ALTER TABLE outlets      ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ref_channel  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE ref_kategori ENABLE ROW LEVEL SECURITY;
 
--- Policy: semua user bisa baca (publishable key)
-CREATE POLICY "Allow public read" ON transaksi    FOR SELECT USING (true);
+-- Remove policies from previous setup runs that exposed transaction data.
+DROP POLICY IF EXISTS "Allow public read" ON transaksi;
+DROP POLICY IF EXISTS "Allow public insert" ON transaksi;
+DROP POLICY IF EXISTS "Allow public update" ON transaksi;
+DROP POLICY IF EXISTS "Allow public read" ON outlets;
+DROP POLICY IF EXISTS "Allow public read" ON ref_channel;
+DROP POLICY IF EXISTS "Allow public read" ON ref_kategori;
+
+-- Reference data is non-sensitive and may be read publicly.
 CREATE POLICY "Allow public read" ON outlets      FOR SELECT USING (true);
 CREATE POLICY "Allow public read" ON ref_channel  FOR SELECT USING (true);
 CREATE POLICY "Allow public read" ON ref_kategori FOR SELECT USING (true);
 
--- Policy: semua user bisa insert (kasir input transaksi)
-CREATE POLICY "Allow public insert" ON transaksi FOR INSERT WITH CHECK (true);
-
--- Policy: hanya bisa update/delete transaksi hari ini (opsional, bisa diperketat nanti)
-CREATE POLICY "Allow public update" ON transaksi FOR UPDATE USING (
-  created_at > NOW() - INTERVAL '24 hours'
-);
+-- Transactions intentionally have no policies: access is denied until
+-- authenticated, outlet-scoped policies are configured.
 
 -- ============================================================
 -- VIEW: ringkasan per bulan per outlet (untuk dashboard)
 -- ============================================================
-CREATE OR REPLACE VIEW v_ringkasan_bulanan AS
+CREATE OR REPLACE VIEW v_ringkasan_bulanan
+WITH (security_invoker = true) AS
 SELECT
   DATE_TRUNC('month', tanggal) AS bulan,
   outlet,
@@ -112,7 +115,8 @@ GROUP BY DATE_TRUNC('month', tanggal), outlet
 ORDER BY bulan DESC, outlet;
 
 -- VIEW: ringkasan per channel
-CREATE OR REPLACE VIEW v_pemasukan_channel AS
+CREATE OR REPLACE VIEW v_pemasukan_channel
+WITH (security_invoker = true) AS
 SELECT
   DATE_TRUNC('month', tanggal) AS bulan,
   outlet,
@@ -125,7 +129,8 @@ GROUP BY DATE_TRUNC('month', tanggal), outlet, channel
 ORDER BY bulan DESC, total DESC;
 
 -- VIEW: ringkasan per kategori pengeluaran
-CREATE OR REPLACE VIEW v_pengeluaran_kategori AS
+CREATE OR REPLACE VIEW v_pengeluaran_kategori
+WITH (security_invoker = true) AS
 SELECT
   DATE_TRUNC('month', tanggal) AS bulan,
   outlet,
