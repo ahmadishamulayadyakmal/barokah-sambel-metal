@@ -1,0 +1,4 @@
+-- Real transaction records were removed from this public repository.
+-- This placeholder intentionally imports no data.
+-- Import private business data only from a local, access-controlled source.
+-- Do not commit transaction exports, backups, or real ledger rows here.
